@@ -97,4 +97,10 @@ public class ServicioCombates : IServicioCombates
     private async Task<Personaje> BuscarPersonajeAsync(int id) =>
         await _personajes.ObtenerPorIdAsync(id)
         ?? throw new NoEncontradoException($"No existe el personaje con Id {id}.");
+            public async Task<ProximoTurnoDto> ObtenerProximoTurnoAsync(int combateId)
+    {
+        var combate = await BuscarCombateAsync(combateId);
+        return Mapeo.AProximoTurnoDto(combate);
+    }
+
 }

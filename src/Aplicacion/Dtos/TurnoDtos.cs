@@ -31,3 +31,20 @@ public record ResultadoTurnoDto(
     ParticipanteDto Participante2,
     int? GanadorId,
     string Resultado);
+
+/// <summary>GET /api/combates/{id}/turnos/{turnoId}. Detalle del turno con puntos de vida previos.</summary>
+public record TurnoDetalleDto(
+    int Id,
+    int Numero,
+    int AtacanteId,
+    int DefensorId,
+    string Accion,
+    int PuntosVidaPreviosAtacante,
+    int PuntosVidaPreviosDefensor,
+    string? Nota);
+
+/// <summary>GET /api/combates/{id}/proximo-turno. Próximo atacante, defensor y acciones disponibles.</summary>
+public record ProximoTurnoDto(
+    int AtacanteId,
+    int? DefensorId,
+    IEnumerable<string> AccionesDisponibles);

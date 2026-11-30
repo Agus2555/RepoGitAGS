@@ -9,5 +9,6 @@ public interface IServicioCombates
     Task<CombateDetalleDto> ObtenerAsync(int id);
     Task<CombateDetalleDto> CrearAsync(ParticipantesDto dto);
     Task<CombateDetalleDto> ActualizarParticipantesAsync(int id, ParticipantesDto dto);
+    Task<ProximoTurnoDto> ObtenerProximoTurnoAsync(int combateId);
     Task EliminarAsync(int id);
 }

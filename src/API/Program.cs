@@ -123,6 +123,12 @@ combates.MapGet("/{id:int}", async (int id, IServicioCombates servicio) =>
     .Produces<CombateDetalleDto>(200)
     .Produces<ErrorDto>(404);
 
+combates.MapGet("/{id:int}/proximo-turno", async (int id, IServicioCombates servicio) =>
+        Results.Ok(await servicio.ObtenerProximoTurnoAsync(id)))
+    .WithSummary("Devuelve el próximo atacante, defensor y acciones disponibles (o fin del combate)")
+    .Produces<ProximoTurnoDto>(200)
+    .Produces<ErrorDto>(404);
+
 combates.MapPut("/{id:int}", async (int id, ParticipantesDto dto, IServicioCombates servicio) =>
         Results.Ok(await servicio.ActualizarParticipantesAsync(id, dto)))
     .WithSummary("Cambia los dos participantes (solo antes del primer turno)")
@@ -148,6 +154,12 @@ turnos.MapGet("", async (int id, IServicioTurnos servicio) =>
         Results.Ok(await servicio.ListarAsync(id)))
     .WithSummary("Turnos del combate en orden de ejecución")
     .Produces<IEnumerable<TurnoDto>>(200)
+    .Produces<ErrorDto>(404);
+
+turnos.MapGet("/{turnoId:int}", async (int id, int turnoId, IServicioTurnos servicio) =>
+        Results.Ok(await servicio.ObtenerAsync(id, turnoId)))
+    .WithSummary("Obtiene el detalle de un turno dado el combate y el id de turno")
+    .Produces<TurnoDto>(200)
     .Produces<ErrorDto>(404);
 
 turnos.MapPost("", async (int id, EjecutarTurnoDto dto, IServicioTurnos servicio) =>

@@ -96,4 +96,12 @@ public class ServicioTurnos : IServicioTurnos
     private async Task<Turno> BuscarTurnoAsync(int combateId, int turnoId) =>
         await _turnos.ObtenerAsync(combateId, turnoId)
         ?? throw new NoEncontradoException($"No existe el turno {turnoId} en el combate {combateId}.");
+            public async Task<TurnoDetalleDto> ObtenerAsync(int combateId, int turnoId)
+    {
+        var combate = await BuscarCombateAsync(combateId);
+        var turno = await BuscarTurnoAsync(combateId, turnoId);
+
+        return Mapeo.ATurnoDetalleDto(combate, turno);
+    }
+
 }
